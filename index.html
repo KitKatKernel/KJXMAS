@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="xmas">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#090a0c" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Merry Christmas, Keith! - Silver &amp; Black Raiders Trivia Vault</title>
+  <meta name="description" content="Custom Raiders Christmas card &amp; 5-decade Silver &amp; Black trivia game (1980s-2020s) for Keith." />
+  <meta property="og:title" content="Merry Christmas, Keith! - Raiders Trivia Vault" />
+  <meta property="og:description" content="5 Raiders decades, 250 questions, Big Boy +3, and Keith celebrating on the sideline with every era you clear." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="images/raiders-logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Lobster&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-theme="xmas" data-lights-state="on">
+  <!-- Shared SVG glow gradients for always-on Christmas border lights -->
+  <svg id="xmas-lights-defs" width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden;" aria-hidden="true">
+    <defs>
+      <radialGradient id="xmasGlow-red" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#ff6b7d" stop-opacity="0.95" />
+        <stop offset="45%" stop-color="#ff2a44" stop-opacity="0.52" />
+        <stop offset="100%" stop-color="#ff2a44" stop-opacity="0" />
+      </radialGradient>
+      <radialGradient id="xmasGlow-gold" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#fff0a6" stop-opacity="0.95" />
+        <stop offset="45%" stop-color="#fdb927" stop-opacity="0.55" />
+        <stop offset="100%" stop-color="#fdb927" stop-opacity="0" />
+      </radialGradient>
+      <radialGradient id="xmasGlow-green" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#8dffb9" stop-opacity="0.92" />
+        <stop offset="45%" stop-color="#2ecc71" stop-opacity="0.5" />
+        <stop offset="100%" stop-color="#2ecc71" stop-opacity="0" />
+      </radialGradient>
+      <radialGradient id="xmasGlow-blue" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#8ee4ff" stop-opacity="0.95" />
+        <stop offset="45%" stop-color="#0099ff" stop-opacity="0.55" />
+        <stop offset="100%" stop-color="#0099ff" stop-opacity="0" />
+      </radialGradient>
+      <radialGradient id="xmasGlow-purple" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#e3b8ff" stop-opacity="0.92" />
+        <stop offset="45%" stop-color="#9d4edd" stop-opacity="0.52" />
+        <stop offset="100%" stop-color="#9d4edd" stop-opacity="0" />
+      </radialGradient>
+    </defs>
+  </svg>
+
+  <!-- Faint Era Watermark & On-Fire Sunburst -->
+  <div id="game-bg-watermark" class="game-bg-watermark hidden" data-team="" data-stage="" aria-hidden="true">
+    <div class="watermark-sunburst"></div>
+    <div class="watermark-glow-core"></div>
+    <div class="watermark-emblem">
+      <img class="watermark-raiders-logo" src="images/raiders-logo.svg" alt="" />
+      <div id="wm-band-title" class="watermark-emblem-title">1980s RAIDERS</div>
+      <div id="wm-band-sub" class="watermark-emblem-sub">SILVER &amp; BLACK DYNASTY</div>
+    </div>
+  </div>
+
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+  <canvas id="snow-pile-canvas" aria-hidden="true"></canvas>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+  <canvas id="shatter-canvas" aria-hidden="true"></canvas>
+
+  <div class="app-shell">
+    <!-- ================= SCREEN 1: VINTAGE RAIDERS CHRISTMAS CARD ================= -->
+    <section id="screen-card" class="screen active" aria-label="Christmas Card">
+      <div class="card-stage">
+        <div id="card-envelope" class="holiday-card vintage-card cover-card">
+          <!-- Front Cover -->
+          <div class="card-face card-front card-foil-frame">
+            <!-- Four Corner Medallions -->
+            <div class="medallion medallion-tl" title="Silver &amp; Black Shield">
+              <img src="images/raiders-logo.svg" alt="Raiders Shield" />
+            </div>
+            <div class="medallion medallion-tr" title="Just Win, Baby">
+              <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <ellipse cx="32" cy="32" rx="22" ry="13" transform="rotate(-32 32 32)" fill="#7a4424" stroke="#e2e7eb" stroke-width="2.4"/>
+                <path d="M24 27 L40 37 M29 24 L26 29 M34 27 L31 32 M39 30 L36 35" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="medallion medallion-bl" title="3x Super Bowl Champs">
+              <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M22 50 H42 L38 40 H26 Z" fill="#a5acaf" stroke="#ffffff" stroke-width="2"/>
+                <path d="M28 40 L30 22 H34 L36 40 Z" fill="#cfd5da"/>
+                <ellipse cx="32" cy="18" rx="9" ry="5.5" transform="rotate(-24 32 18)" fill="#e8edf1" stroke="#111316" stroke-width="1.8"/>
+              </svg>
+            </div>
+            <div class="medallion medallion-br" title="Keith's Raiders Grill Master">
+              <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M18 48 L36 30" stroke="#a5acaf" stroke-width="3.6" stroke-linecap="round"/>
+                <rect x="33" y="14" width="14" height="16" rx="2.5" transform="rotate(45 40 22)" fill="#d5dbe0" stroke="#14171a" stroke-width="2"/>
+                <path d="M46 48 L22 20" stroke="#cfd5da" stroke-width="3" stroke-linecap="round"/>
+                <path d="M48 45 L26 17" stroke="#8c949b" stroke-width="2.4" stroke-linecap="round"/>
+              </svg>
+            </div>
+
+            <div class="cover-crest">
+              <img src="images/raiders-logo.svg" alt="Raiders Shield" class="cover-raiders-crest" />
+              <img class="card-wordmark-svg" src="images/raiders-wordmark.svg" alt="RAIDERS" />
+            </div>
+
+            <img id="card-cover-img" class="card-custom-img hidden" alt="Christmas Card Cover" />
+            <p class="vintage-kicker">&#9733; SPECIAL EDITION HOLIDAY BROADCAST &#9733;</p>
+            <h1 class="cover-title">Merry Christmas,<br /><span>Keith!</span></h1>
+            <p class="cover-subtitle">Silver &amp; Black Trivia Vault &bull; 1980s through 2020s</p>
+
+            <div id="cover-sprite-stage" class="cover-sprite-stage sprite-crew" aria-hidden="true"></div>
+
+            <button id="btn-open-card" class="retro-cta-btn" type="button" aria-label="Open your Raiders Christmas card">
+              <span>OPEN YOUR CARD</span>
+              <span class="cta-arrow">&rarr;</span>
+            </button>
+
+            <p class="cover-stamp">EST. 1960 &bull; JUST WIN, BABY &bull; BLACK HOLE EDITION</p>
+          </div>
+
+          <!-- Inside Letter -->
+          <div id="card-inside" class="card-face card-inside card-foil-frame letter-inner hidden">
+            <div class="letter-header">
+              <img src="images/raiders-logo.svg" alt="Raiders" class="letter-mini-logo" />
+              <div class="letter-header-center">
+                <p class="letter-date">DECEMBER 25, 2026</p>
+                <h2 id="card-to" class="letter-heading">Merry Christmas, Keith!</h2>
+              </div>
+              <img src="images/raiders-logo.svg" alt="Raiders" class="letter-mini-logo" />
+            </div>
+
+            <div class="card-angel-stage letter-sprite-stage" aria-hidden="true">
+              <div id="card-angel-sprite" class="sprite-crew"></div>
+            </div>
+
+            <div id="card-message" class="letter-body"></div>
+            <p id="card-from" class="letter-signature"></p>
+
+            <div class="card-rules-box letter-rules-box">
+              <h3>Real Quick, Here's How It Works</h3>
+              <ul>
+                <li><strong>5 Raiders Decades (1980s-2020s):</strong> Every decade starts with <strong class="rule-easy">Easy</strong> (20 Qs). Score <strong>14+</strong> to clear it and unlock <strong class="rule-med">Medium</strong> (20 Qs) and <strong class="rule-hard">Hard</strong> (10 Qs)!</li>
+                <li><strong>Celebrate on the Sideline:</strong> Clear any decade and your custom Raiders chibi jumps onto the field with that era's star player and coach!</li>
+                <li><strong>Light Up the Stadium &amp; 4 Lifelines:</strong> Stack a streak to ignite all 6 stadium spotlights and <strong>On Fire</strong>. Use 50/50, Two Tries, Bail Out, and <strong>Big Boy +3</strong>!</li>
+              </ul>
+            </div>
+
+            <div class="letter-actions">
+              <button id="btn-enter-game" class="retro-cta-btn" type="button">
+                <span>LET'S PLAY TRIVIA!</span>
+                <span class="cta-arrow">&rarr;</span>
+              </button>
+              <button id="btn-back-cover" class="secondary-btn" type="button">
+                View Front Cover
+              </button>
+            </div>
+
+            <p class="mobile-save-note letter-save-note">
+              Tip: Open this link in Safari/Chrome (or tap <strong>Add to Home Screen</strong>) so your scores, cleared decades, and unlocks stay saved.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SCREEN 2: HUB / DECADE SELECT (EUGENE LAYOUT, RAIDERS STYLE) ================= -->
+    <section id="screen-hub" class="screen" aria-label="Decade Selection Hub">
+      <header class="hub-topbar">
+        <div class="hub-title-wrap">
+          <h1 id="hub-title" class="hub-title hub-title-raiders" title="Keith's Silver &amp; Black Trivia Vault">
+            <img class="hub-shield-svg" src="images/raiders-logo.svg" alt="" aria-hidden="true" />
+            <img class="hub-wordmark-svg" src="images/raiders-wordmark.svg" alt="RAIDERS" />
+            <span class="hub-brand-tag">TRIVIA VAULT</span>
+          </h1>
+          <span id="dev-badge" class="dev-badge hidden">DEV UNLOCK ON</span>
+          <span id="cheat-badge-hub" class="cheat-badge hidden">JUST WIN: &infin; LIFELINES</span>
+          <span id="patriots-badge-hub" class="patriots-badge hidden">BLIZZARD: 20x SNOW</span>
+          <span id="fire-badge-hub" class="fire-badge hidden">ON FIRE</span>
+          <span id="xmas-badge-hub" class="xmas-badge hidden">XMAS LIGHTS</span>
+        </div>
+
+        <div class="hub-actions">
+          <button id="btn-locker-room" class="pill-btn btn-locker-hub" type="button">
+            Locker Room
+          </button>
+          <button id="btn-sound-toggle" class="pill-btn" type="button" aria-pressed="true">
+            Sound: ON
+          </button>
+          <button id="btn-backup" class="pill-btn" type="button">
+            Save Code
+          </button>
+          <button id="btn-back-to-card" class="pill-btn" type="button">
+            Back to Card
+          </button>
+        </div>
+      </header>
+
+      <div id="resume-run-banner" class="resume-run-banner hidden" role="region" aria-label="Resume In-Progress Round">
+        <div class="resume-run-info">
+          <span class="resume-run-kicker">IN PROGRESS</span>
+          <strong id="resume-run-title" class="resume-run-title">Hop Back In</strong>
+          <span id="resume-run-meta" class="resume-run-meta">Question 1 of 20 &bull; 0 pts</span>
+        </div>
+        <div class="resume-run-actions">
+          <button id="btn-resume-run" class="btn btn-gold btn-sm" type="button">Resume &rarr;</button>
+          <button id="btn-discard-run" class="btn btn-ghost btn-sm" type="button">Discard</button>
+        </div>
+      </div>
+
+      <!-- Eugene-Style Hero Banner (Stylized in Raiders Silver & Black) -->
+      <div class="hub-hero">
+        <div class="hub-hero-text">
+          <p class="hub-kicker">KEITH'S SILVER &amp; BLACK HOLIDAY ARCADE</p>
+          <h2 class="hub-hero-title">Pick Your Raiders Decade</h2>
+          <p class="hub-hero-desc">20 questions a round &bull; Hit 14+ to clear Easy &amp; unlock Medium/Hard &bull; 250 total questions</p>
+          <div id="hub-lifetime-stats" class="hub-lifetime-stats hidden">
+            <span id="hub-stat-correct" class="hub-stat-chip">0 Correct</span>
+            <span id="hub-stat-streak" class="hub-stat-chip">Best Streak: 0</span>
+            <span id="hub-stat-champion" class="hub-stat-chip hub-stat-champ hidden">BLACK HOLE CHAMPION</span>
+            <button id="btn-champion-note" class="btn btn-gold btn-sm btn-champ-note hidden" type="button">
+              Read the Secret Note, Dawg
+            </button>
+          </div>
+        </div>
+
+        <div class="hub-keith-spotlight">
+          <div id="hub-keith-sprite" class="sprite-crew" aria-hidden="true"></div>
+          <div class="hub-keith-meta">
+            <span class="hub-keith-label">THE GRILL MASTER</span>
+            <span class="hub-keith-sub">4 Custom Fits in the Locker Room</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 1: LA & Oakland Classics (3 Vertical Cards) -->
+      <div class="hub-section">
+        <div class="section-heading-row">
+          <h2 class="section-heading">&#127944; LA &amp; Oakland Classics (1980s - 2000s)</h2>
+          <span class="section-sub">Back when the Raiders were actually terrifying. Marcus Allen, Tim Brown, Gruden scowling.</span>
+        </div>
+        <div id="classic-track" class="category-grid grid-3"></div>
+      </div>
+
+      <!-- Section 2: Modern & Vegas Eras (2 Vertical Cards) -->
+      <div class="hub-section">
+        <div class="section-heading-row">
+          <h2 class="section-heading">&#9760;&#65039; Modern &amp; Vegas Eras (2010s - 2020s)</h2>
+          <span class="section-sub">Couple rough years in here, not gonna lie, but Maxx Crosby is a problem.</span>
+        </div>
+        <div id="modern-track" class="category-grid grid-2-raiders"></div>
+      </div>
+
+      <!-- SINGLE Unified Hard Mode Unlock Bar at the Bottom -->
+      <div class="hub-section hub-hard-section">
+        <div id="progress-panel" class="progress-panel">
+          <div class="progress-panel-top">
+            <span id="overall-progress-label" class="progress-label">Road to Whatever Is Locked Down There</span>
+            <span id="overall-progress-text" class="progress-count">0 / 5 Decades Done</span>
+          </div>
+          <div class="progress-track">
+            <div id="overall-progress-bar" class="progress-fill" style="width: 0%"></div>
+          </div>
+          <p class="progress-panel-sub">Clear Easy (14+) on all 5 decades to unlock the Black Hole Hard Mode Vault, dawg.</p>
+        </div>
+
+        <div id="hard-mode-slot" class="hard-mode-slot hidden"></div>
+      </div>
+
+      <footer class="hub-footer">
+        <p class="mobile-save-note">
+          Saves right on your phone. Open it in Safari or Chrome so you do not lose your progress like a dummy. Type <code>debug</code> anytime for the cheat menu.
+        </p>
+        <button id="btn-reset-progress" class="btn-link-danger" type="button">
+          Wipe Everything (Start Over)
+        </button>
+      </footer>
+    </section>
+
+    <!-- ================= SCREEN 3: GAMEPLAY (KEPT INTACT!) ================= -->
+    <section id="screen-game" class="screen" aria-label="Trivia Gameplay">
+      <header class="game-topbar">
+        <div class="game-topbar-left">
+          <button id="btn-quit-game" class="btn btn-ghost btn-sm" type="button">&larr; Hub</button>
+          <button id="btn-game-sound" class="btn btn-ghost btn-sm btn-sound-mini" type="button" aria-pressed="true" title="Toggle Sound">
+            Sound: ON
+          </button>
+        </div>
+        <div class="game-meta">
+          <span id="game-mode-badge" class="badge">1980s Raiders</span>
+          <span id="game-streak-pill" class="streak-pill hidden">2x Streak</span>
+          <span id="cheat-badge-game" class="cheat-badge hidden">&infin; LIFELINES</span>
+          <span id="patriots-badge-game" class="patriots-badge hidden">20x SNOW</span>
+          <span id="fire-badge-game" class="fire-badge hidden">ON FIRE</span>
+          <span id="xmas-badge-game" class="xmas-badge hidden">XMAS LIGHTS</span>
+        </div>
+        <div id="game-score-box" class="game-score-box">
+          <span id="game-score-text">Score: 0 / 14</span>
+        </div>
+      </header>
+
+      <div class="game-progress-wrap">
+        <div class="game-progress-header">
+          <span id="game-progress-text" class="game-q-counter">Question 1 of 20</span>
+          <span id="game-clinch-text" class="game-clinch-counter">Need 14 more, dawg</span>
+        </div>
+        <div class="progress-track">
+          <div id="game-progress-bar" class="progress-fill" style="width: 5%"></div>
+        </div>
+        <div id="game-dots-strip" class="game-dots-strip" aria-label="20-Question Scoreboard"></div>
+      </div>
+
+      <!-- 4 Lifelines (with Big Boy +3!) -->
+      <div class="lifelines-bar" role="group" aria-label="Lifelines">
+        <button id="ll-fifty" class="lifeline-btn" type="button" title="Eliminate two wrong options">
+          <span class="ll-icon">50/50</span>
+          <span class="ll-name">Cut Two</span>
+        </button>
+        <button id="ll-double" class="lifeline-btn" type="button" title="Get two guesses on this question">
+          <span class="ll-icon">2x</span>
+          <span class="ll-name">Two Tries</span>
+        </button>
+        <button id="ll-swap" class="lifeline-btn" type="button" title="Swap for an unused question from the pool">
+          <span class="ll-icon">&#8646;</span>
+          <span class="ll-name">Bail Out</span>
+        </button>
+        <button id="ll-hailmary" class="lifeline-btn" type="button" title="Call your shot before answering for 3 points!">
+          <span class="ll-icon">+3</span>
+          <span class="ll-name">Big Boy +3</span>
+        </button>
+      </div>
+
+      <!-- Question Card -->
+      <article id="question-card" class="question-card" data-stage="raiders">
+        <div id="q-hailmary-banner" class="hailmary-banner hidden">
+          BIG BOY +3 ACTIVE. DO NOT CHOKE THIS.
+        </div>
+
+        <div class="q-header-row">
+          <div class="q-tags">
+            <span id="q-team-badge" class="q-tag">1980s Raiders</span>
+            <span id="q-category-badge" class="q-tag q-tag-cat">Easy &bull; Legends</span>
+          </div>
+        </div>
+
+        <div id="q-sprite-stage" class="q-sideline-stage" data-heat-level="0" role="button" tabindex="0" aria-label="Raiders sideline - click to switch poses">
+          <!-- 6 Overhead Stadium Spotlights (3 Left + 3 Right) -->
+          <div id="stage-lights-rig" class="stage-lights-rig" data-heat-level="0" aria-hidden="true">
+            <div class="stage-light-bank bank-left">
+              <div class="stage-lamp lamp-tier-1" data-lamp-tier="1">
+                <div class="lamp-housing"><span class="lamp-bulb"></span></div>
+                <div class="lamp-beam"></div>
+              </div>
+              <div class="stage-lamp lamp-tier-2" data-lamp-tier="2">
+                <div class="lamp-housing"><span class="lamp-bulb"></span></div>
+                <div class="lamp-beam"></div>
+              </div>
+              <div class="stage-lamp lamp-tier-3" data-lamp-tier="3">
+                <div class="lamp-housing"><span class="lamp-bulb"></span></div>
+                <div class="lamp-beam"></div>
+              </div>
+            </div>
+            <div class="stage-light-bank bank-right">
+              <div class="stage-lamp lamp-tier-3" data-lamp-tier="3">
+                <div class="lamp-housing"><span class="lamp-bulb"></span></div>
+                <div class="lamp-beam"></div>
+              </div>
+              <div class="stage-lamp lamp-tier-2" data-lamp-tier="2">
+                <div class="lamp-housing"><span class="lamp-bulb"></span></div>
+                <div class="lamp-beam"></div>
+              </div>
+              <div class="stage-lamp lamp-tier-1" data-lamp-tier="1">
+                <div class="lamp-housing"><span class="lamp-bulb"></span></div>
+                <div class="lamp-beam"></div>
+              </div>
+            </div>
+          </div>
+          <div id="q-sprite-crew" class="sprite-crew sprite-crew-game" aria-hidden="true"></div>
+          <div id="q-sprite-caption" class="q-sprite-caption">Marcus Allen #32 &bull; Coach Tom Flores</div>
+        </div>
+
+        <h2 id="q-text" class="q-text">Loading question...</h2>
+
+        <div id="options-grid" class="options-grid"></div>
+
+        <div id="feedback-banner" class="feedback-banner hidden" role="status" aria-live="polite"></div>
+
+        <div class="q-footer">
+          <button id="btn-next-question" class="btn btn-primary btn-lg hidden" type="button">
+            Next One &rarr;
+          </button>
+        </div>
+      </article>
+    </section>
+
+    <!-- ================= SCREEN 4: RESULTS (KEPT INTACT!) ================= -->
+    <section id="screen-results" class="screen" aria-label="Round Results">
+      <div id="results-card" class="results-card">
+        <div class="results-sprite-wrap">
+          <div id="results-sprite-crew" class="sprite-crew sprite-crew-results" aria-hidden="true"></div>
+        </div>
+        <p id="results-jam-caption" class="results-jam-caption"></p>
+        <div id="results-trophy" class="results-trophy" aria-hidden="true">&#9733;</div>
+        <h2 id="results-heading" class="results-heading">Alright, That's a Wrap</h2>
+        <p id="results-subtext" class="results-subtext"></p>
+
+        <div id="results-unlock-banner" class="unlock-banner hidden"></div>
+        <button id="btn-results-champion-note" class="btn btn-gold btn-lg btn-res-champ hidden" type="button">
+          Open the Secret Champion Note &rarr;
+        </button>
+
+        <div class="results-stats-grid results-stats-grid-4">
+          <div class="stat-tile">
+            <span class="stat-label">Points</span>
+            <strong id="res-score" class="stat-value">0</strong>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-label">Accuracy</span>
+            <strong id="res-accuracy" class="stat-value">0 / 20</strong>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-label">Best Streak</span>
+            <strong id="res-streak" class="stat-value">0</strong>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-label">Best Score</span>
+            <strong id="res-best" class="stat-value">0</strong>
+          </div>
+        </div>
+
+        <div id="results-team-breakdown" class="results-team-breakdown hidden" aria-label="Black Hole Vault Decade Breakdown">
+          <div class="breakdown-title">How You Did By Decade (Pretty Honest Look)</div>
+          <div id="results-team-grid" class="results-team-grid"></div>
+        </div>
+
+        <div class="results-actions">
+          <button id="btn-next-decade" class="btn btn-gold btn-lg hidden" type="button">
+            Run the Next Decade &rarr;
+          </button>
+          <button id="btn-play-again" class="btn btn-primary btn-lg" type="button">
+            Run It Back (New 20)
+          </button>
+          <button id="btn-share-score" class="btn btn-purple btn-lg" type="button">
+            Copy Score to Talk Trash
+          </button>
+          <button id="btn-results-hub" class="btn btn-ghost btn-lg" type="button">
+            Back to the Menu
+          </button>
+        </div>
+
+        <div id="missed-section" class="missed-section hidden">
+          <h3>Stuff You Whiffed On</h3>
+          <div id="missed-list" class="missed-list"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ================= FIRST-TIME ON FIRE MODAL (5s LOCK) ================= -->
+  <div id="modal-on-fire" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="on-fire-modal-title">
+    <div class="modal-card on-fire-modal-card">
+      <div class="on-fire-modal-kicker">3 IN A ROW, DAWG</div>
+      <h3 id="on-fire-modal-title" class="on-fire-modal-title">ALRIGHT, YOU'RE ON FIRE</h3>
+      <ul class="on-fire-modal-list">
+        <li>Every question you nail while On Fire gives you back a random lifeline you already burned. Pretty sick.</li>
+        <li>Still capped at 1 of each though, so do not try to hoard five Big Boy +3s.</li>
+        <li>The streak carries into the menu and your next decade, so keep it rolling.</li>
+        <li>Miss one and it's over, you're washed. Two Tries still saves you on a first miss though.</li>
+      </ul>
+      <button id="btn-close-on-fire" class="btn btn-gold btn-lg on-fire-close-btn" type="button" disabled>
+        Hold on, read it (5s)
+      </button>
+    </div>
+  </div>
+
+  <!-- ================= RAIDERS LOCKER ROOM (SPRITE VIEWER MODAL) ================= -->
+  <div id="modal-locker" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="locker-modal-title">
+    <div class="modal-card locker-modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="locker-kicker">BOYS IN THE BACK</span>
+          <h3 id="locker-modal-title">The Locker Room</h3>
+        </div>
+        <button id="btn-close-locker" class="btn btn-ghost btn-sm" type="button" aria-label="Close">Close</button>
+      </div>
+      <p class="modal-desc">
+        Clear Easy (14+) on a decade to unlock the fellas, and swap through all 4 of Keith's fits.
+      </p>
+
+      <div id="locker-era-tabs" class="locker-era-tabs"></div>
+
+      <div id="locker-locked-view" class="locker-locked-view hidden">
+        <div class="locker-lock-glyph" aria-hidden="true">&#128274;</div>
+        <p id="locker-locked-msg">Gotta hit 14+ on this decade first, dawg. No freebies.</p>
+      </div>
+
+      <div id="locker-stage-view" class="locker-stage-view">
+        <div class="locker-stage-bar">
+          <span id="locker-stage-era" class="locker-stage-era">1980s Raiders</span>
+          <div class="locker-stage-bar-right">
+            <label id="locker-autojam-wrap" class="locker-angel-toggle">
+              <input id="chk-locker-autojam" type="checkbox" checked />
+              <span>Full Anim</span>
+            </label>
+            <label id="locker-angel-wrap" class="locker-angel-toggle">
+              <input id="chk-locker-angel" type="checkbox" checked />
+              <span>With Keith</span>
+            </label>
+            <select id="sel-keith-outfit" class="locker-outfit-select" aria-label="Keith's Outfit">
+              <option value="keith-grill">Keith: Grill Master</option>
+              <option value="keith-tee">Keith: Raiders Tee &amp; Cap</option>
+              <option value="keith-hoodie">Keith: Hoodie &amp; Beanie</option>
+              <option value="keith-bomber">Keith: Bomber &amp; Towel</option>
+            </select>
+            <button id="btn-locker-random" class="btn btn-gold btn-sm" type="button">Mix Em Up</button>
+          </div>
+        </div>
+
+        <div id="locker-crew-stage" class="locker-crew-stage" aria-hidden="true"></div>
+        <div id="locker-caption" class="q-sprite-caption"></div>
+
+        <div id="locker-controls" class="locker-controls"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= SECRET VAULT CHAMPION FINAL NOTE MODAL ================= -->
+  <div id="modal-champion" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="champion-modal-title">
+    <div class="modal-card champion-modal-card">
+      <div class="champion-kicker">ABSOLUTE UNIT</div>
+      <div class="champion-trophy-row" aria-hidden="true">&#9733; &#127944; &#9733;</div>
+      <h3 id="champion-modal-title" class="champion-modal-title">Alright, You Actually Did It</h3>
+      <div id="champion-note-body" class="champion-note-body"></div>
+      <p id="champion-note-sig" class="card-signature">- James</p>
+      <button id="btn-close-champion" class="btn btn-gold btn-lg champion-close-btn" type="button">
+        Back to the Menu
+      </button>
+    </div>
+  </div>
+
+  <!-- ================= BACKUP / RESTORE SAVE MODAL ================= -->
+  <div id="modal-backup" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="backup-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="backup-modal-title">Transfer Your Save</h3>
+        <button id="btn-close-backup" class="btn btn-ghost btn-sm" type="button" aria-label="Close">Close</button>
+      </div>
+      <p class="modal-desc">
+        Copy this giant nerd code if you want to move your scores to another phone or browser.
+      </p>
+
+      <label class="field-label" for="backup-export-input">Your Save Code</label>
+      <div class="copy-row">
+        <input id="backup-export-input" class="text-input" type="text" readonly />
+        <button id="btn-copy-backup" class="btn btn-primary btn-sm" type="button">Copy</button>
+      </div>
+
+      <label class="field-label" for="backup-import-input">Paste a Save Code</label>
+      <div class="copy-row">
+        <input id="backup-import-input" class="text-input" type="text" placeholder="Paste backup code here..." />
+        <button id="btn-import-backup" class="btn btn-gold btn-sm" type="button">Restore</button>
+      </div>
+
+      <p id="backup-status" class="backup-status" role="status"></p>
+    </div>
+  </div>
+
+  <!-- ================= DEBUG CHEAT MENU MODAL (type "debug") ================= -->
+  <div id="modal-debug" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="debug-modal-title">
+    <div class="modal-card debug-modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="locker-kicker">CHEAT MENU (TYPE "DEBUG")</span>
+          <h3 id="debug-modal-title">Alright, Here's Every Cheat</h3>
+        </div>
+        <button id="btn-close-debug" class="btn btn-ghost btn-sm" type="button" aria-label="Close">Close</button>
+      </div>
+      <p class="modal-desc">
+        Full degenerate mode. Tap any button below to fire the cheat without typing the code.
+      </p>
+      <div id="debug-cheat-grid" class="debug-cheat-grid">
+        <button type="button" class="btn btn-ghost btn-sm debug-cheat-btn" data-cheat="ace"><strong>ace</strong><span>Instant Clear Active Round</span></button>
+        <button type="button" class="btn btn-ghost btn-sm debug-cheat-btn" data-cheat="dev"><strong>dev</strong><span>Toggle Unlock All Modes</span></button>
+        <button type="button" class="btn btn-ghost btn-sm debug-cheat-btn" data-cheat="raiders"><strong>raiders</strong><span>Toggle Infinite Lifelines</span></button>
+        <button type="button" class="btn btn-ghost btn-sm debug-cheat-btn" data-cheat="blizzard"><strong>blizzard</strong><span>Toggle 20x Snow</span></button>
+        <button type="button" class="btn btn-ghost btn-sm debug-cheat-btn" data-cheat="heat"><strong>heat</strong><span>Trigger Heating Up</span></button>
+        <button type="button" class="btn btn-ghost btn-sm debug-cheat-btn" data-cheat="fire"><strong>fire</strong><span>Toggle On Fire Mode</span></button>
+        <button type="button" class="btn btn-ghost btn-sm debug-cheat-btn" data-cheat="xmas"><strong>xmas</strong><span>Toggle Xmas Lights</span></button>
+        <button type="button" class="btn btn-ghost btn-sm debug-cheat-btn" data-cheat="win"><strong>win</strong><span>Preview Win Screen</span></button>
+        <button type="button" class="btn btn-ghost btn-sm debug-cheat-btn" data-cheat="fail"><strong>fail</strong><span>Preview Fail Screen</span></button>
+        <button type="button" class="btn btn-ghost btn-sm debug-cheat-btn" data-cheat="resume"><strong>resume</strong><span>Seed Mid-Round Resume</span></button>
+        <button type="button" class="btn btn-ghost btn-sm debug-cheat-btn" data-cheat="dots"><strong>dots</strong><span>Scoreboard &amp; Lights Demo</span></button>
+        <button type="button" class="btn btn-ghost btn-sm debug-cheat-btn" data-cheat="split"><strong>split</strong><span>Hard Mode Breakdown</span></button>
+        <button type="button" class="btn btn-ghost btn-sm debug-cheat-btn" data-cheat="quips"><strong>quips</strong><span>Cycle Era Quips</span></button>
+        <button type="button" class="btn btn-ghost btn-sm debug-cheat-btn" data-cheat="locker"><strong>locker</strong><span>Unlock Locker Room</span></button>
+        <button type="button" class="btn btn-ghost btn-sm debug-cheat-btn" data-cheat="champ"><strong>champ</strong><span>Open Champion Note</span></button>
+        <button type="button" class="btn btn-ghost btn-sm debug-cheat-btn" data-cheat="sfx"><strong>sfx</strong><span>Test Sound Effects</span></button>
+        <button type="button" class="btn btn-ghost btn-sm debug-cheat-btn" data-cheat="seal"><strong>seal</strong><span>Reset Card Cover</span></button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <!-- Relative paths for GitHub Pages + local file:// compatibility -->
+  <script src="data/questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
